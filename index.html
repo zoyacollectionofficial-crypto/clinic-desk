@@ -1108,7 +1108,7 @@ function addMedRow(pref){
   const showNoteAc = ()=>{
     const q = noteInp.value.trim().toLowerCase();
     const all = S.instructions||[];
-    const hits = (q ? all.filter(x=>x.toLowerCase().includes(q)) : all).slice(0,10);
+    const hits = (q ? all.filter(x=>x.toLowerCase().includes(q)) : all);
     noteAc.innerHTML = hits.map(x=>`<div class="ac-item"${isUrduTxt(x)?' dir="rtl" style="text-align:right"':''}><b>${esc(x)}</b></div>`).join("");
     noteAc.classList.toggle("open", hits.length>0);
     noteAc.querySelectorAll(".ac-item").forEach((el,ix)=> el.addEventListener("mousedown", ()=>{ noteInp.value = hits[ix]; noteAc.classList.remove("open"); }));
@@ -1185,7 +1185,7 @@ function attachFieldAc(taId, listId, key){
     vlEnsure();
     const q = curLine().text.trim().toLowerCase();
     const all = S.visitLib[key] || [];
-    const hits = (q ? all.filter(x=>x.toLowerCase().includes(q)) : all).slice(0, 10);
+    const hits = (q ? all.filter(x=>x.toLowerCase().includes(q)) : all);
     ac.innerHTML = hits.map(x=>`<div class="ac-item"${isUrduTxt(x)?' dir="rtl" style="text-align:right"':''}><b>${esc(x)}</b></div>`).join("");
     ac.classList.toggle("open", hits.length > 0);
     ac.querySelectorAll(".ac-item").forEach((el, ix)=> el.addEventListener("mousedown", ()=>{
