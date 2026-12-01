@@ -541,6 +541,7 @@ table.rx-meds td{padding:8.5px 8px}
       <div class="view-sub">All registered patients. Records and visit history are never overwritten.</div>
       <div class="toolbar"><input type="search" id="allPatSearch" placeholder="Search name, mobile or ID…"><span class="sp"></span><span class="chip" id="patCount"></span></div>
       <div class="card" style="padding:4px 14px"><table class="tbl"><thead><tr><th>ID</th><th>Patient</th><th>Age / Gender</th><th>Mobile</th><th>Registered</th><th>Visits</th><th></th></tr></thead><tbody id="patTable"></tbody></table></div>
+      <div class="pager-row"><span class="small muted" id="patRange"></span><div class="pager" id="patPager"></div></div>
     </section>
 
     <!-- ======== MEDICINES ======== -->
@@ -1037,20 +1038,30 @@ $("npSave").addEventListener("click", ()=>{
   toast("Patient registered: "+p.id, "ok");
   selectPatient(p.id);
 });
+let patPage = 1; const PAT_PS = 100;
 function renderPatients(){
   const q = ($("allPatSearch").value||"").toLowerCase();
   const list = S.patients.filter(p=> !q || p.name.toLowerCase().includes(q) || (p.mobile||"").toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
   $("patCount").textContent = list.length + " patients";
-  if(!list.length){ $("patTable").innerHTML = '<tr><td colspan="7"><div class="empty">No patients found</div></td></tr>'; return; }
+  if(!list.length){ $("patTable").innerHTML = '<tr><td colspan="7"><div class="empty">No patients found</div></td></tr>'; $("patRange").textContent = ""; $("patPager").innerHTML = ""; return; }
   const vcount = {};
   S.visits.forEach(v=>{ vcount[v.patientId] = (vcount[v.patientId] || 0) + 1; });
-  const CAP = 150;
-  const shown = list.slice(0, CAP);
-  let html = shown.map(p=>`<tr><td><b>${esc(p.id)}</b></td><td><b>${esc(p.name)}</b></td><td>${esc(p.age||"—")} / ${esc(p.gender||"")}</td><td>${esc(p.mobile||"")}</td><td>${fmtDate(p.regDate)}</td><td>${vcount[p.id] || 0}</td><td style="white-space:nowrap"><button class="btn ghost sm" onclick="openPatient('${p.id}')">Workspace</button> <button class="btn ghost sm" onclick="editPatient('${p.id}')">Edit</button> <button class="btn danger sm" onclick="deletePatient('${p.id}')">Delete</button></td></tr>`).join("");
-  if(list.length > CAP) html += `<tr><td colspan="7" style="text-align:center;color:var(--muted);font-size:12.5px;padding:10px">Showing first ${CAP} of ${list.length} patients — type in search to find a specific patient</td></tr>`;
-  $("patTable").innerHTML = html;
+  const pages = Math.max(1, Math.ceil(list.length / PAT_PS));
+  if(patPage > pages) patPage = pages;
+  if(patPage < 1) patPage = 1;
+  const start = (patPage - 1) * PAT_PS, shown = list.slice(start, start + PAT_PS);
+  $("patTable").innerHTML = shown.map(p=>`<tr><td><b>${esc(p.id)}</b></td><td><b>${esc(p.name)}</b></td><td>${esc(p.age||"—")} / ${esc(p.gender||"")}</td><td>${esc(p.mobile||"")}</td><td>${fmtDate(p.regDate)}</td><td>${vcount[p.id] || 0}</td><td style="white-space:nowrap"><button class="btn ghost sm" onclick="openPatient('${p.id}')">Workspace</button> <button class="btn ghost sm" onclick="editPatient('${p.id}')">Edit</button> <button class="btn danger sm" onclick="deletePatient('${p.id}')">Delete</button></td></tr>`).join("");
+  $("patRange").textContent = `Showing ${start + 1} to ${start + shown.length} of ${list.length} patients`;
+  let nums = [];
+  if(pages <= 10){ for(let i = 1; i <= pages; i++) nums.push(i); }
+  else { nums = [1]; const lo = Math.max(2, patPage - 1), hi = Math.min(pages - 1, patPage + 1); if(lo > 2) nums.push("…"); for(let i = lo; i <= hi; i++) nums.push(i); if(hi < pages - 1) nums.push("…"); nums.push(pages); }
+  $("patPager").innerHTML =
+    `<button ${patPage<=1?"disabled":""} onclick="patGoPage(${patPage-1})">‹ Prev</button>` +
+    nums.map(n=> n==="…" ? '<span class="dots">…</span>' : `<button class="${n===patPage?"on":""}" onclick="patGoPage(${n})">${n}</button>`).join("") +
+    `<button ${patPage>=pages?"disabled":""} onclick="patGoPage(${patPage+1})">Next ›</button>`;
 }
-$("allPatSearch").addEventListener("input", renderPatients);
+window.patGoPage = function(n){ patPage = n; renderPatients(); };
+$("allPatSearch").addEventListener("input", ()=>{ patPage = 1; renderPatients(); });
 window.editPatient = function(id){
   const p = patientById(id); if(!p) return;
   openModal(`<h3>Edit Patient — ${esc(p.id)}</h3>
