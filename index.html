@@ -444,6 +444,11 @@ table.rx-meds td{padding:8.5px 8px}
             <div><label>Age (years)</label><input id="npAge" type="number" min="0" max="130" placeholder="e.g. 35"></div>
             <div><label>Gender</label><select id="npGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
             <div><label>Mobile</label><input id="npMobile" placeholder="03XX-XXXXXXX"></div>
+            <div><label>BP (mmHg)</label><input id="npBp" placeholder="120/80"></div>
+            <div><label>BMI (auto)</label><input id="npBmi" readonly placeholder="—" tabindex="-1"></div>
+            <div><label>Height (cm)</label><input id="npHeight" type="number" step="0.1" min="0" placeholder="170"></div>
+            <div><label>Weight (kg)</label><input id="npWeight" type="number" step="0.1" min="0" placeholder="70"></div>
+            <div class="full"><label>Address</label><input id="npAddress" placeholder="Patient address"></div>
           </div>
           <button class="btn" id="npSave" style="width:100%;margin-top:11px">Register &amp; Select</button>
         </div>
@@ -939,7 +944,9 @@ function selectPatient(id){
   const p = patientById(id);
   $("wsSelInfo").textContent = p ? (p.name + " · " + p.id) : "No patient selected";
   const bn = $("selBanner");
-  if(p){ bn.classList.remove("hidden"); bn.innerHTML = `<div class="avatar lg">${esc(initials(p.name))}</div><div style="flex:1;min-width:0"><div class="sb-name">${esc(p.name)}</div><div class="sb-meta">${esc(p.id)} · Age ${esc(p.age||"—")} · ${esc(p.gender||"")} · ${esc(p.mobile||"")}</div></div><span class="sb-chip">${visitsOf(p.id).length} past visit(s)</span><button class="sb-chip" style="cursor:pointer;font-family:inherit" onclick="editPatient('${p.id}')">Edit</button>`; }
+  if(p){ bn.classList.remove("hidden"); bn.innerHTML = `<div class="avatar lg">${esc(initials(p.name))}</div><div style="flex:1;min-width:0"><div class="sb-name">${esc(p.name)}</div><div class="sb-meta">${esc(p.id)} · Age ${esc(p.age||"—")} · ${esc(p.gender||"")} · ${esc(p.mobile||"")}${(p.bp||p.height||p.weight) ? ` · BP ${esc(p.bp||"—")} · Ht ${esc(p.height||"—")} cm · Wt ${esc(p.weight||"—")} kg${p.bmi?` · BMI ${esc(p.bmi)}`:""}` : ""}</div></div><span class="sb-chip">${visitsOf(p.id).length} past visit(s)</span><button class="sb-chip" style="cursor:pointer;font-family:inherit" onclick="editPatient('${p.id}')">Edit</button>`;
+    if(!editingVisitId){ $("vBp").value = p.bp||""; $("vHeight").value = p.height||""; $("vWeight").value = p.weight||""; }
+  }
   else bn.classList.add("hidden");
   $("noPatientMsg").classList.toggle("hidden", !!p);
   $("visitForm").classList.toggle("hidden", !p);
@@ -947,6 +954,9 @@ function selectPatient(id){
 }
 window.selectPatient = selectPatient;
 window.openPatient = function(id){ showView("workspace"); selectPatient(id); };
+function updNpBmi(){ $("npBmi").value = bmiOf($("npWeight").value, $("npHeight").value); }
+$("npHeight").addEventListener("input", updNpBmi);
+$("npWeight").addEventListener("input", updNpBmi);
 $("npSave").addEventListener("click", ()=>{
   const name = $("npName").value.trim(), mobile = $("npMobile").value.trim();
   if(!name) return toast("Patient name is required","err");
@@ -955,9 +965,10 @@ $("npSave").addEventListener("click", ()=>{
     if(!confirm("A patient with this mobile already exists:\n"+dup.name+" ("+dup.id+")\n\nPress OK to open that patient instead, or Cancel to register a new patient anyway.")){ /* continue below as new */ }
     else { selectPatient(dup.id); showView("workspace"); return; }
   }
-  const p = { id:"P-"+(S.counters.patient++), name, age:$("npAge").value, gender:$("npGender").value, mobile, regDate: todayISO() };
+  const p = { id:"P-"+(S.counters.patient++), name, age:$("npAge").value, gender:$("npGender").value, mobile, regDate: todayISO(),
+    bp:$("npBp").value.trim(), height:$("npHeight").value.trim(), weight:$("npWeight").value.trim(), bmi: bmiOf($("npWeight").value, $("npHeight").value), address:$("npAddress").value.trim() };
   S.patients.push(p); save();
-  ["npName","npAge","npMobile"].forEach(i=>$(i).value="");
+  ["npName","npAge","npMobile","npBp","npHeight","npWeight","npBmi","npAddress"].forEach(i=>$(i).value="");
   toast("Patient registered: "+p.id, "ok");
   selectPatient(p.id);
 });
@@ -976,12 +987,18 @@ window.editPatient = function(id){
       <div><label>Age</label><input id="epAge" type="number" value="${esc(p.age||"")}"></div>
       <div><label>Gender</label><select id="epGender"><option ${p.gender==="Male"?"selected":""}>Male</option><option ${p.gender==="Female"?"selected":""}>Female</option><option ${p.gender==="Other"?"selected":""}>Other</option></select></div>
       <div><label>Mobile</label><input id="epMobile" value="${esc(p.mobile||"")}"></div>
+      <div><label>BP (mmHg)</label><input id="epBp" value="${esc(p.bp||"")}"></div>
+      <div><label>BMI (auto)</label><input id="epBmi" readonly tabindex="-1" value="${esc(p.bmi||"")}"></div>
+      <div><label>Height (cm)</label><input id="epHeight" type="number" step="0.1" value="${esc(p.height||"")}"></div>
+      <div><label>Weight (kg)</label><input id="epWeight" type="number" step="0.1" value="${esc(p.weight||"")}"></div>
+      <div class="full"><label>Address</label><input id="epAddress" value="${esc(p.address||"")}"></div>
     </div>
     <div style="display:flex;gap:9px;margin-top:16px"><button class="btn" style="flex:1" onclick="savePatientEdit('${p.id}')">Save Changes</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>`);
 };
 window.savePatientEdit = function(id){
   const p = patientById(id); if(!p) return;
   p.name = $("epName").value.trim()||p.name; p.age=$("epAge").value; p.gender=$("epGender").value; p.mobile=$("epMobile").value.trim();
+  p.bp=$("epBp").value.trim(); p.height=$("epHeight").value.trim(); p.weight=$("epWeight").value.trim(); p.bmi=bmiOf(p.weight, p.height); p.address=$("epAddress").value.trim();
   save(); closeModal(); renderPatients(); if(selPatientId===id){ selectPatient(id); } toast("Patient updated","ok");
 }
 window.deletePatient = function(id){
@@ -1005,10 +1022,11 @@ $("modalWrap").addEventListener("click", e=>{ if(e.target===$("modalWrap")) clos
 $("visitDateChip").textContent = fmtDate(todayISO());
 $("toggleLeft").addEventListener("click", ()=>$("wsGrid").classList.toggle("hide-left"));
 $("toggleRight").addEventListener("click", ()=>$("wsGrid").classList.toggle("hide-right"));
-function calcBmiVal(){
-  const w = parseFloat($("vWeight").value), h = parseFloat($("vHeight").value);
+function bmiOf(w, h){
+  w = parseFloat(w); h = parseFloat(h);
   return (w>0 && h>0) ? (w/Math.pow(h/100,2)).toFixed(1) : "";
 }
+function calcBmiVal(){ return bmiOf($("vWeight").value, $("vHeight").value); }
 $("newVisitBtn").addEventListener("click", ()=>{ clearVisitForm(); toast("New visit form ready"); });
 
 /* ---- medicine rows ---- */
@@ -1262,6 +1280,8 @@ function saveVisit(printAfter){
   learnVisitFields(v);
   if(old){ const ix = S.visits.findIndex(x=>x.id===old.id); S.visits[ix] = v; }
   else S.visits.push(v);
+  const pat = patientById(selPatientId);
+  if(pat && (v.bp || v.height || v.weight)){ pat.bp = v.bp; pat.height = v.height; pat.weight = v.weight; pat.bmi = v.bmi; }
   save();
   toast(old ? ("Visit updated — "+v.rxNo) : ("Visit saved — "+v.rxNo), "ok");
   renderHistory();
@@ -1278,7 +1298,7 @@ function renderHistory(){
   const p = patientById(selPatientId);
   const vs = visitsOf(selPatientId);
   let h = `<div style="margin-bottom:10px"><div class="list-flex"><div class="avatar lg">${esc(initials(p.name))}</div><div><b style="font-size:15px">${esc(p.name)}</b><div class="small muted">${esc(p.id)} · Age ${esc(p.age||"—")} · ${esc(p.gender||"")} · ${esc(p.mobile||"")}</div></div></div>
-  <div class="small muted" style="margin-top:5px">Registered ${fmtDate(p.regDate)} · ${vs.length} visit(s)</div><div style="margin-top:8px;display:flex;gap:6px"><button class="btn ghost sm" onclick="editPatient('${p.id}')">Edit Patient</button><button class="btn danger sm" onclick="deletePatient('${p.id}')">Delete Patient</button></div></div>`;
+  <div class="small muted" style="margin-top:5px">Registered ${fmtDate(p.regDate)} · ${vs.length} visit(s)${p.address?` · ${esc(p.address)}`:""}</div><div style="margin-top:8px;display:flex;gap:6px"><button class="btn ghost sm" onclick="editPatient('${p.id}')">Edit Patient</button><button class="btn danger sm" onclick="deletePatient('${p.id}')">Delete Patient</button></div></div>`;
   if(!vs.length) h += '<div class="empty">No previous visits</div>';
   h += vs.map(v=>`<div class="hist-visit"><div class="hv-head"><span class="hv-date">${fmtDate(v.dateISO)} · ${esc(v.rxNo)}</span><span><button class="btn ghost sm" onclick="editVisit('${v.id}')">Edit</button> <button class="btn ghost sm" onclick="printVisit('${v.id}')">Print Rx</button></span></div>
     <div class="hv-body">${v.diagnosis?`<b>Dx:</b> ${esc(v.diagnosis).replace(/\n/g,"<br>")}<br>`:""}${v.complaints?`<b>Complaints:</b> ${esc(v.complaints).replace(/\n/g,"<br>")}<br>`:""}${v.investigation?`<b>Investigation:</b> ${esc(v.investigation).replace(/\n/g,"<br>")}<br>`:""}${v.items.length? v.items.map(i=>`• ${esc(i.name)} — ${esc(i.duration||"")}${i.instructions?` · ${esc(i.instructions)}`:""}`).join("<br>") : ""}</div></div>`).join("");
