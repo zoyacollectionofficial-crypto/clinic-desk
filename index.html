@@ -298,7 +298,7 @@ table.rx-meds td{padding:7px 8px;border-bottom:1px solid #d8e6e7;vertical-align:
 table.rx-meds tbody tr td{background:transparent}
 table.rx-meds td{padding:8.5px 8px}
 .rx-band{border-left:4px solid #7fb5bc;letter-spacing:.03em}
-.rx-badge{display:inline-flex;width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#0e5a63,#083f46);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:7px;vertical-align:-8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rx-badge{display:inline-flex;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#0e5a63,#083f46);color:#fff;align-items:center;justify-content:center;font-size:30px;margin-right:0;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rx-head{box-shadow:inset 0 -4px 0 rgba(255,255,255,.35)}
 .rx-cell{display:flex;gap:7px;font-size:12px;min-height:16px}
 .rx-lbl{color:#84969a;font-weight:600;white-space:nowrap}
@@ -1452,7 +1452,7 @@ window.printVisit = function(vid){
         ${leftCol}
       </div>
       <div class="rx-right">
-        <div class="rx-h2"><span class="rx-badge">℞</span>Prescription</div>
+        <div class="rx-h2"><span class="rx-badge">℞</span></div>
         ${v.items.length ? `<table class="rx-meds"><thead><tr><th style="width:46px">Type</th><th>Medicine</th><th style="width:80px">Duration</th><th style="width:175px">Instruction</th></tr></thead><tbody>${meds}</tbody></table>` : '<div class="rx-txt">No medicines prescribed.</div>'}
       </div>
     </div>
