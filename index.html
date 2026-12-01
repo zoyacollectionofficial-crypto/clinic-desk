@@ -1118,9 +1118,11 @@ function vlEnsure(){
 }
 function vlLearn(key, text){
   vlEnsure();
+  let added = 0;
   String(text||"").split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{
-    if(!S.visitLib[key].some(x=>x.toLowerCase()===line.toLowerCase())) S.visitLib[key].push(line);
+    if(!S.visitLib[key].some(x=>x.toLowerCase()===line.toLowerCase())){ S.visitLib[key].push(line); added++; }
   });
+  return added;
 }
 function learnVisitFields(v){ vlLearn("problem", v.diagnosis); vlLearn("issue", v.currentIssue); vlLearn("investigation", v.investigation); vlLearn("followup", v.followup); }
 function renderVisitLib(){
@@ -1166,6 +1168,7 @@ function attachFieldAc(taId, listId, key){
   ta.addEventListener("click", show);
   ta.addEventListener("input", show);
   ta.addEventListener("blur", ()=> setTimeout(()=>ac.classList.remove("open"), 180));
+  ta.addEventListener("blur", ()=>{ if(vlLearn(key, ta.value) > 0) save(); });
 }
 attachFieldAc("vDiagnosis", "ac-vDiagnosis", "problem");
 attachFieldAc("vIssue", "ac-vIssue", "issue");
