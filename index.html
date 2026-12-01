@@ -248,39 +248,39 @@ input,select,textarea{transition:border-color .13s, box-shadow .13s}
 .patient-hit.sel{box-shadow:0 0 0 2px var(--blue) inset}
 /* ============ PRINT — A4 PRESCRIPTION ============ */
 #printArea{display:none}
-.rx{font-family:"Segoe UI",Arial,sans-serif;color:#33101d;width:100%;position:relative;display:flex;flex-direction:column;min-height:275mm}
+.rx{font-family:"Segoe UI",Arial,sans-serif;color:#1d2b2e;width:100%;position:relative;display:flex;flex-direction:column;min-height:275mm}
 .rx *{box-sizing:border-box}
-.rx-head{display:flex;gap:14px;background:linear-gradient(120deg,#4a0116,#9f022f 70%,#b81e49);border-radius:10px;padding:13px 16px;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rx-head{display:flex;gap:14px;background:linear-gradient(120deg,#062a30,#0e5a63 70%,#17707c);border-radius:10px;padding:13px 16px;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rx-head .rx-logo{width:74px;height:74px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
 .rx-head .rx-logo-fallback{width:74px;height:74px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;border:1.5px solid rgba(255,255,255,.5)}
 .rx-head .grow{flex:1}
 .rx-clinic{font-size:22px;font-weight:800;color:#fff;line-height:1.15}
 .rx-doc{font-size:15.5px;font-weight:700;margin-top:2px;color:#fff}
-.rx-docsub{font-size:11.5px;color:#f7d3dc}
-.rx-head .rx-contact{text-align:right;font-size:11px;color:#fbe9ee;line-height:1.5;max-width:220px}
-.rx-pat{display:flex;flex-wrap:wrap;gap:4px 16px;background:#fdf1f4;border:1px solid #f0d3db;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:12px}
-.rx-pat b{color:#9f022f}
-.rx-vitals{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;margin-bottom:10px;color:#5e4450}
+.rx-docsub{font-size:11.5px;color:#cfe6e8}
+.rx-head .rx-contact{text-align:right;font-size:11px;color:#e6f2f3;line-height:1.5;max-width:220px}
+.rx-pat{display:flex;flex-wrap:wrap;gap:4px 16px;background:#eef5f5;border:1px solid #cfe0e1;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:12px}
+.rx-pat b{color:#0e5a63}
+.rx-vitals{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;margin-bottom:10px;color:#43565b}
 .rx-cols{display:flex;gap:14px;flex:1}
-.rx-left{width:31%;border-right:1.5px solid #f2d9e0;padding-right:12px;display:flex;flex-direction:column}
+.rx-left{width:31%;border-right:1.5px solid #d8e6e7;padding-right:12px;display:flex;flex-direction:column}
 .rx-block{flex:1;display:flex;flex-direction:column;padding-bottom:6px}
 .rx-block .rx-txt{flex:1}
 .rx-right{flex:1}
-.rx-sec{font-size:12px;font-weight:800;color:#9f022f;text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
+.rx-sec{font-size:12px;font-weight:800;color:#0e5a63;text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
 .rx-sec:first-child{margin-top:0}
 .rx-txt{font-size:12.5px;white-space:pre-wrap}
-.rx-sym{font-size:20px;font-weight:800;color:#9f022f}
+.rx-sym{font-size:20px;font-weight:800;color:#0e5a63}
 table.rx-meds{width:100%;border-collapse:collapse;font-size:12.5px}
-table.rx-meds th{background:linear-gradient(90deg,#9f022f,#7a0224);color:#fff;text-align:left;padding:6px 8px;font-size:11px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.rx-meds th{background:linear-gradient(90deg,#0e5a63,#083f46);color:#fff;text-align:left;padding:6px 8px;font-size:11px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rx-pat,.rx-watermark{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-table.rx-meds td{padding:7px 8px;border-bottom:1px solid #f2d9e0;vertical-align:top;background:transparent}
-.rx-dose{font-weight:800;color:#9f022f;white-space:nowrap}
-.rx-food{font-size:11.5px;color:#b81e49;font-weight:700}
-.rx-foot{margin-top:16px;border-top:2px solid #9f022f;padding-top:8px;display:flex;justify-content:space-between;gap:14px;font-size:11px;color:#6e4a58}
+table.rx-meds td{padding:7px 8px;border-bottom:1px solid #d8e6e7;vertical-align:top;background:transparent}
+.rx-dose{font-weight:800;color:#0e5a63;white-space:nowrap}
+.rx-food{font-size:11.5px;color:#17707c;font-weight:700}
+.rx-foot{margin-top:16px;border-top:2px solid #0e5a63;padding-top:8px;display:flex;justify-content:space-between;gap:14px;font-size:11px;color:#54666b}
 .rx-sign{text-align:center;min-width:170px}
 .rx-sign img{max-height:52px;max-width:170px}
-.rx-sign .line{border-top:1.5px solid #33101d;margin-top:26px;padding-top:3px;font-weight:700;color:#33101d;font-size:12px}
-.rx-watermark{position:absolute;top:53%;left:50%;transform:translate(-50%,-50%);font-size:64px;font-weight:800;color:rgba(159,2,47,.05);white-space:nowrap;pointer-events:none;z-index:0}
+.rx-sign .line{border-top:1.5px solid #1d2b2e;margin-top:26px;padding-top:3px;font-weight:700;color:#1d2b2e;font-size:12px}
+.rx-watermark{position:absolute;top:53%;left:50%;transform:translate(-50%,-50%);font-size:64px;font-weight:800;color:rgba(14,90,99,.05);white-space:nowrap;pointer-events:none;z-index:0}
 .rx-watermark{display:flex;gap:30px;align-items:center;justify-content:center}
 .rx-watermark img{opacity:.13}
 .rx-watermark .wm-aace{width:228px;height:auto}
@@ -290,28 +290,28 @@ table.rx-meds td{padding:7px 8px;border-bottom:1px solid #f2d9e0;vertical-align:
 .rx-medname{white-space:nowrap}
 .rx-durcell{white-space:nowrap}
 .rx{padding-left:14px}
-.rx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:4px;background:linear-gradient(180deg,#9f022f,#7a0224 60%,#d98ca3);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rx-meta{display:flex;justify-content:space-between;font-size:11.5px;color:#6e4a58;margin:10px 2px 8px}
-.rx-meta span{background:#fbf0f3;border:1px solid #f2d9e0;border-radius:20px;padding:3px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rx-pgrid{display:grid;grid-template-columns:1.25fr 1fr 1.35fr;gap:6px 18px;background:#fdf4f6;border:1px solid #f2d9e0;border-radius:10px;padding:10px 13px;margin-bottom:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:4px;background:linear-gradient(180deg,#0e5a63,#083f46 60%,#7fb5bc);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rx-meta{display:flex;justify-content:space-between;font-size:11.5px;color:#54666b;margin:10px 2px 8px}
+.rx-meta span{background:#eef5f5;border:1px solid #d8e6e7;border-radius:20px;padding:3px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rx-pgrid{display:grid;grid-template-columns:1.25fr 1fr 1.35fr;gap:6px 18px;background:#f2f8f8;border:1px solid #d8e6e7;border-radius:10px;padding:10px 13px;margin-bottom:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 table.rx-meds tbody tr td{background:transparent}
 table.rx-meds td{padding:8.5px 8px}
-.rx-band{border-left:4px solid #d98ca3;letter-spacing:.03em}
-.rx-badge{display:inline-flex;width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#9f022f,#7a0224);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:7px;vertical-align:-8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rx-band{border-left:4px solid #7fb5bc;letter-spacing:.03em}
+.rx-badge{display:inline-flex;width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#0e5a63,#083f46);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:7px;vertical-align:-8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rx-head{box-shadow:inset 0 -4px 0 rgba(255,255,255,.35)}
 .rx-cell{display:flex;gap:7px;font-size:12px;min-height:16px}
-.rx-lbl{color:#a58a94;font-weight:600;white-space:nowrap}
-.rx-val{font-weight:700;color:#33101d}
-.rx-h2{font-size:13.5px;font-weight:800;letter-spacing:.09em;color:#33101d;text-transform:uppercase;margin-bottom:8px}
-.rx-band{background:linear-gradient(90deg,#9f022f,#7a0224);color:#fff;font-size:11.5px;font-weight:700;padding:4.5px 9px;border-radius:4px;margin-bottom:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rx-type{font-weight:700;color:#9f022f;white-space:nowrap}
-.rx-urdu-inst{font-size:13.5px;text-align:right;line-height:1.9;color:#33101d}
+.rx-lbl{color:#84969a;font-weight:600;white-space:nowrap}
+.rx-val{font-weight:700;color:#1d2b2e}
+.rx-h2{font-size:13.5px;font-weight:800;letter-spacing:.09em;color:#1d2b2e;text-transform:uppercase;margin-bottom:8px}
+.rx-band{background:linear-gradient(90deg,#0e5a63,#083f46);color:#fff;font-size:11.5px;font-weight:700;padding:4.5px 9px;border-radius:4px;margin-bottom:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rx-type{font-weight:700;color:#0e5a63;white-space:nowrap}
+.rx-urdu-inst{font-size:13.5px;text-align:right;line-height:1.9;color:#1d2b2e}
 .rx-sigrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:auto;padding-top:22px}
-.rx-foot-note{font-size:11px;color:#6e4a58;max-width:55%}
+.rx-foot-note{font-size:11px;color:#54666b;max-width:55%}
 .rx-sigrow .rx-sign{text-align:center;min-width:190px}
 .rx-sigrow .rx-sign img{max-height:52px;max-width:180px}
-.rx-sigrow .rx-sign .line{border-top:1.5px solid #33101d;margin-top:30px;padding-top:3px;font-weight:700;color:#33101d;font-size:12px}
-.rx-addr-foot{margin-top:14px;background:#fbf0f3;border:1px solid #f2d9e0;border-radius:8px;padding:7px 10px;text-align:center;font-size:11.5px;color:#5e4450;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rx-sigrow .rx-sign .line{border-top:1.5px solid #1d2b2e;margin-top:30px;padding-top:3px;font-weight:700;color:#1d2b2e;font-size:12px}
+.rx-addr-foot{margin-top:14px;background:#eef5f5;border:1px solid #d8e6e7;border-radius:8px;padding:7px 10px;text-align:center;font-size:11.5px;color:#43565b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .urdu{font-family:"Noto Nastaliq Urdu","Segoe UI",Arial,sans-serif}
 .rx-hand .rx-txt{font-family:"ClinicHand","Segoe UI",sans-serif;font-size:16.5px;line-height:1.3}
 .rx-hand .rx-medname{font-family:"ClinicHand","Segoe UI",sans-serif;font-size:16px}
