@@ -371,6 +371,7 @@ table.rx-meds td{padding:8.5px 8px}
       <button data-view="patients"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.9.1 4.9 1.8 5.5 4.4"/></svg>Patients</button>
       <button data-view="medicines"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.5 3.5 20 13a4.9 4.9 0 0 1-7 0l-9.5-9.5a4.9 4.9 0 0 1 7-7Z" transform="rotate(45 12 12)"/><path d="m8 16 8-8"/></svg>Medicine Library</button>
       <button data-view="instructions"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>Instructions</button>
+      <button data-view="visitlib"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7M9 12h5"/></svg>Visit Library</button>
       <button data-view="durations"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Durations</button>
       <button data-view="categories"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor"/></svg>Categories</button>
       <button data-view="settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.6a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg>Settings</button>
@@ -455,10 +456,10 @@ table.rx-meds td{padding:8.5px 8px}
           <div id="visitForm" class="hidden">
             <div class="section-t">Problem &amp; Details</div>
             <div class="form-grid">
-              <div><label>Problem</label><textarea id="vDiagnosis" rows="3"></textarea></div>
-              <div><label>Current Issue</label><textarea id="vIssue" rows="3"></textarea></div>
-              <div class="full"><label>Investigation</label><textarea id="vInvestigation" rows="2"></textarea></div>
-              <div class="full"><label>Follow Up</label><textarea id="vFollowup" rows="2"></textarea></div>
+              <div><label>Problem</label><div class="ac-wrap"><textarea id="vDiagnosis" rows="3"></textarea><div class="ac-list" id="ac-vDiagnosis"></div></div></div>
+              <div><label>Current Issue</label><div class="ac-wrap"><textarea id="vIssue" rows="3"></textarea><div class="ac-list" id="ac-vIssue"></div></div></div>
+              <div class="full"><label>Investigation</label><div class="ac-wrap"><textarea id="vInvestigation" rows="2"></textarea><div class="ac-list" id="ac-vInvestigation"></div></div></div>
+              <div class="full"><label>Follow Up</label><div class="ac-wrap"><textarea id="vFollowup" rows="2"></textarea><div class="ac-list" id="ac-vFollowup"></div></div></div>
             </div>
             <div class="section-t">Vital Signs</div>
             <div class="vitals">
@@ -474,7 +475,7 @@ table.rx-meds td{padding:8.5px 8px}
               <button class="btn" id="saveVisitBtn" style="flex:1;padding:12px">Save Visit</button>
               <button class="btn teal" id="savePrintBtn" style="flex:1;padding:12px">Save &amp; Print Prescription</button>
             </div>
-            <div class="small muted" style="margin-top:8px" id="autosaveNote">New medicines typed here are saved to the Medicine Library automatically.</div>
+            <div class="small muted" style="margin-top:8px" id="autosaveNote">New medicines typed here are saved to the Medicine Library automatically. Problem, Current Issue, Investigation and Follow Up entries are saved to the Visit Library automatically.</div>
           </div>
         </div>
 
@@ -513,6 +514,32 @@ table.rx-meds td{padding:8.5px 8px}
       <div class="view-sub">Instructions you write are saved automatically. You can also add or delete them here in advance.</div>
       <div class="toolbar"><input id="newInsText" placeholder="Write a new instruction…"><button class="btn" onclick="addInstructionManual()">+ Add Instruction</button></div>
       <div class="card" style="padding:8px 14px"><div id="insList"></div></div>
+    </section>
+
+    <!-- ======== VISIT LIBRARY ======== -->
+    <section class="view" id="view-visitlib">
+      <h2 class="view-title">Visit Library</h2>
+      <div class="view-sub">Problem, Current Issue, Investigation and Follow Up entries you write in a visit are saved here automatically, and appear as suggestions while you type. You can also add or delete them here in advance.</div>
+      <div class="card" style="padding:14px;margin-bottom:14px">
+        <div class="section-t">Problem</div>
+        <div class="toolbar"><input id="vlNew-problem" placeholder="Write a problem entry…"><button class="btn" onclick="addVisitLibItem('problem')">+ Add</button></div>
+        <div id="vlList-problem"></div>
+      </div>
+      <div class="card" style="padding:14px;margin-bottom:14px">
+        <div class="section-t">Current Issue</div>
+        <div class="toolbar"><input id="vlNew-issue" placeholder="Write a current issue entry…"><button class="btn" onclick="addVisitLibItem('issue')">+ Add</button></div>
+        <div id="vlList-issue"></div>
+      </div>
+      <div class="card" style="padding:14px;margin-bottom:14px">
+        <div class="section-t">Investigation</div>
+        <div class="toolbar"><input id="vlNew-investigation" placeholder="Write an investigation entry…"><button class="btn" onclick="addVisitLibItem('investigation')">+ Add</button></div>
+        <div id="vlList-investigation"></div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="section-t">Follow Up</div>
+        <div class="toolbar"><input id="vlNew-followup" placeholder="Write a follow up entry…"><button class="btn" onclick="addVisitLibItem('followup')">+ Add</button></div>
+        <div id="vlList-followup"></div>
+      </div>
     </section>
 
     <!-- ======== DURATIONS ======== -->
@@ -611,7 +638,7 @@ function defaultState(){
     cloud: { url: CLOUD_DEFAULTS.url, key: CLOUD_DEFAULTS.key, code: CLOUD_DEFAULTS.code },
     users: [{ id: "U-1001", name: "Admin", username: "admin", pass: "admin123" }],
     session: null,
-    patients:[], visits:[], customDurations:[], instructions:[], categories:["Tablet","Capsule","Syrup","Injection","Drops","Cream","Ointment","Inhaler","Sachet","Suspension","Other"],
+    patients:[], visits:[], customDurations:[], instructions:[], visitLib:{problem:[],issue:[],investigation:[],followup:[]}, categories:["Tablet","Capsule","Syrup","Injection","Drops","Cream","Ointment","Inhaler","Sachet","Suspension","Other"],
     medicines: SEED_MEDS.map((m,i)=>({id:"M-"+(1001+i), brand:m[0], name: m[4] ? (m[1]+" "+m[4]) : m[1], generic:m[2], category:m[3], strength:"", instructions:""})),
     counters:{patient:1001, rx:1001, med:1001+SEED_MEDS.length}
   };
@@ -628,6 +655,13 @@ if(!S.settings) S = defaultState();
   if(!Array.isArray(S.medicines) || !S.medicines.length) S.medicines = DEF.medicines;
   if(!Array.isArray(S.customDurations)) S.customDurations = [];
   if(!Array.isArray(S.instructions)) S.instructions = [];
+  if(!S.visitLib || typeof S.visitLib !== "object") S.visitLib = {problem:[],issue:[],investigation:[],followup:[]};
+  ["problem","issue","investigation","followup"].forEach(k=>{ if(!Array.isArray(S.visitLib[k])) S.visitLib[k] = []; });
+  // purani visits se Visit Library pehli dafa bhar do (har line ek entry, duplicates nahi)
+  (function seedVisitLib(){
+    const grab = (key, val)=>{ String(val||"").split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{ if(!S.visitLib[key].some(x=>x.toLowerCase()===line.toLowerCase())) S.visitLib[key].push(line); }); };
+    S.visits.forEach(v=>{ grab("problem", v.diagnosis); grab("issue", v.currentIssue); grab("investigation", v.investigation); grab("followup", v.followup); });
+  })();
   if(!Array.isArray(S.categories) || !S.categories.length) S.categories = DEF.categories.slice();
   if(!S.cloud || !S.cloud.url || !S.cloud.key || !S.cloud.code) S.cloud = { url: CLOUD_DEFAULTS.url, key: CLOUD_DEFAULTS.key, code: CLOUD_DEFAULTS.code };
   if(!Array.isArray(S.users) || !S.users.length) S.users = DEF.users.slice();
@@ -651,6 +685,8 @@ function normalizeState(x){
   const s = Object.assign(DEF, x || {});
   s.settings = Object.assign({}, DEF.settings, (x && x.settings) || {});
   ["patients","visits","medicines","customDurations","instructions","categories","users"].forEach(k=>{ if(!Array.isArray(s[k])) s[k] = DEF[k]; });
+  if(!s.visitLib || typeof s.visitLib !== "object") s.visitLib = {problem:[],issue:[],investigation:[],followup:[]};
+  ["problem","issue","investigation","followup"].forEach(k=>{ if(!Array.isArray(s.visitLib[k])) s.visitLib[k] = []; });
   if(!s.users.length) s.users = DEF.users.slice();
   if(!s.cloud || !s.cloud.url) s.cloud = { url: CLOUD_DEFAULTS.url, key: CLOUD_DEFAULTS.key, code: CLOUD_DEFAULTS.code };
   if(typeof s._rev !== "number") s._rev = 0;
@@ -851,6 +887,7 @@ function showView(name){
   if(name==="medicines") renderMedicines();
   if(name==="workspace") renderPatResults();
   if(name==="instructions") renderInstructions();
+  if(name==="visitlib") renderVisitLib();
   if(name==="durations") renderDurations();
   if(name==="categories") renderCategories();
 }
@@ -1055,6 +1092,67 @@ function learnFromItem(item){
   const ins = (item.instructions||"").trim();
   if(ins && !S.instructions.some(x=>x.toLowerCase()===ins.toLowerCase())) S.instructions.push(ins);
 }
+/* ---- Visit Library (Problem / Current Issue / Investigation / Follow Up) ---- */
+const VL_KEYS = ["problem","issue","investigation","followup"];
+function vlEnsure(){
+  if(!S.visitLib || typeof S.visitLib !== "object") S.visitLib = {problem:[],issue:[],investigation:[],followup:[]};
+  VL_KEYS.forEach(k=>{ if(!Array.isArray(S.visitLib[k])) S.visitLib[k] = []; });
+}
+function vlLearn(key, text){
+  vlEnsure();
+  String(text||"").split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(line=>{
+    if(!S.visitLib[key].some(x=>x.toLowerCase()===line.toLowerCase())) S.visitLib[key].push(line);
+  });
+}
+function learnVisitFields(v){ vlLearn("problem", v.diagnosis); vlLearn("issue", v.currentIssue); vlLearn("investigation", v.investigation); vlLearn("followup", v.followup); }
+function renderVisitLib(){
+  vlEnsure();
+  VL_KEYS.forEach(k=>{
+    const box = $("vlList-"+k); if(!box) return;
+    const list = S.visitLib[k];
+    box.innerHTML = list.length ? list.map((x,i)=>listRow(x,"delVisitLibItem","'"+k+"',"+i)).join("") : '<div class="empty">Nothing saved yet</div>';
+  });
+}
+window.delVisitLibItem = function(k, i){ vlEnsure(); S.visitLib[k].splice(i,1); save(); renderVisitLib(); toast("Entry deleted"); };
+window.addVisitLibItem = function(k){
+  const inp = $("vlNew-"+k); const v = inp.value.trim(); if(!v) return toast("Write an entry first","err");
+  vlEnsure();
+  if(S.visitLib[k].some(x=>x.toLowerCase()===v.toLowerCase())) return toast("This entry already exists","err");
+  S.visitLib[k].push(v); save(); inp.value=""; renderVisitLib(); toast("Entry added","ok");
+};
+/* line-based autocomplete for the four visit textareas, fed by the Visit Library */
+function attachFieldAc(taId, listId, key){
+  const ta = $(taId), ac = $(listId); if(!ta || !ac) return;
+  const curLine = ()=>{
+    const pos = ta.selectionStart || 0;
+    const start = ta.value.slice(0, pos).lastIndexOf("\n") + 1;
+    let end = ta.value.indexOf("\n", pos); if(end < 0) end = ta.value.length;
+    return { start, end, text: ta.value.slice(start, end) };
+  };
+  const show = ()=>{
+    vlEnsure();
+    const q = curLine().text.trim().toLowerCase();
+    const all = S.visitLib[key] || [];
+    const hits = (q ? all.filter(x=>x.toLowerCase().includes(q)) : all).slice(0, 10);
+    ac.innerHTML = hits.map(x=>`<div class="ac-item"><b>${esc(x)}</b></div>`).join("");
+    ac.classList.toggle("open", hits.length > 0);
+    ac.querySelectorAll(".ac-item").forEach((el, ix)=> el.addEventListener("mousedown", ()=>{
+      const L = curLine();
+      ta.value = ta.value.slice(0, L.start) + hits[ix] + ta.value.slice(L.end);
+      const np = L.start + hits[ix].length;
+      ta.focus(); ta.setSelectionRange(np, np);
+      ac.classList.remove("open");
+    }));
+  };
+  ta.addEventListener("focus", show);
+  ta.addEventListener("click", show);
+  ta.addEventListener("input", show);
+  ta.addEventListener("blur", ()=> setTimeout(()=>ac.classList.remove("open"), 180));
+}
+attachFieldAc("vDiagnosis", "ac-vDiagnosis", "problem");
+attachFieldAc("vIssue", "ac-vIssue", "issue");
+attachFieldAc("vInvestigation", "ac-vInvestigation", "investigation");
+attachFieldAc("vFollowup", "ac-vFollowup", "followup");
 /* ---- Saved lists management (Instructions / Durations / Categories tabs) ---- */
 function listRow(txt, delFn, i){
   return `<div class="med-added" style="margin-bottom:6px"><span>${esc(txt)}</span><span class="ma-x"><button class="btn ghost sm" onclick="${delFn}(${i})">✕ Delete</button></span></div>`;
@@ -1161,6 +1259,7 @@ function saveVisit(printAfter){
     items
   };
   if(!v.complaints && !v.diagnosis && !items.length) return toast("Enter problem or at least one medicine","err");
+  learnVisitFields(v);
   if(old){ const ix = S.visits.findIndex(x=>x.id===old.id); S.visits[ix] = v; }
   else S.visits.push(v);
   save();
@@ -1194,7 +1293,7 @@ function qtyUrdu(q){ return q===0.5 ? "آدھی" : q===1 ? "ایک" : q===2 ? "�
 function durationUrdu(s){
   if(!s) return "";
   const t = String(s).trim();
-  const P = {"1 Day":"1 دن","3 Days":"3 دن","5 Days":"5 دن","7 Days":"1 ہفتہ","10 Days":"10 دن","14 Days":"2 ہفتے","15 Days":"15 دن","21 Days":"21 دن","1 Month":"1 ماہ","2 Months":"2 ماہ","3 Months":"3 ماہ","Continue":"جاری"};
+  const P = {"1 Day":"1 دن","3 Days":"3 دن","5 Days":"5 دن","7 Days":"1 ہفتہ","1 Week":"1 ہفتہ","10 Days":"10 دن","14 Days":"2 ہفتے","2 Weeks":"2 ہفتے","15 Days":"15 دن","21 Days":"21 دن","1 Month":"1 ماہ","2 Months":"2 ماہ","3 Months":"3 ماہ","6 Months":"6 ماہ","Continue":"جاری","As Directed":"ہدایت کے مطابق","Until Finished":"ختم ہونے تک","Single Dose":"ایک خوراک"};
   if(P[t]) return P[t];
   const low = t.toLowerCase();
   if(/continue|jari|جاری/.test(low)) return "جاری";
@@ -1209,10 +1308,37 @@ function durationUrdu(s){
 }
 function noteUrdu(s){
   if(!s) return "";
-  let t = " "+String(s).toLowerCase()+" ";
-  const reps = [[" after breakfast "," ناشتے کے بعد "],[" before breakfast "," ناشتے سے پہلے "],[" after meals "," کھانے کے بعد "],[" after meal "," کھانے کے بعد "],[" before meals "," کھانے سے پہلے "],[" before meal "," کھانے سے پہلے "],[" before sleep "," سونے سے پہلے "],[" at bedtime "," سونے سے پہلے "],[" at night "," رات کو "],[" in morning "," صبح "],[" with milk "," دودھ کے ساتھ "],[" with water "," پانی کے ساتھ "],[" twice daily "," دن میں دو بار "],[" once daily "," دن میں ایک بار "],[" thrice daily "," دن میں تین بار "],[" when needed "," ضرورت پڑنے پر "],[" sos "," ضرورت پڑنے پر "],[" continue "," جاری رکھیں "],[" jari "," جاری "]];
-  reps.forEach(([a,b])=>{ t = t.split(a).join(b); });
-  return t.trim();
+  const raw = String(s);
+  if(!/[a-zA-Z]/.test(raw)) return raw.trim();
+  let t = " " + raw.toLowerCase().replace(/\s+/g, " ") + " ";
+  const P = [
+    [" half tablet "," آدھی گولی "],[" one tablet "," ایک گولی "],[" two tablets "," دو گولیاں "],[" 1 tablet "," ایک گولی "],[" 2 tablets "," دو گولیاں "],
+    [" after breakfast "," ناشتے کے بعد "],[" before breakfast "," ناشتے سے پہلے "],
+    [" after lunch "," دوپہر کے کھانے کے بعد "],[" before lunch "," دوپہر کے کھانے سے پہلے "],
+    [" after dinner "," رات کے کھانے کے بعد "],[" before dinner "," رات کے کھانے سے پہلے "],
+    [" after meals "," کھانے کے بعد "],[" after meal "," کھانے کے بعد "],[" after food "," کھانے کے بعد "],[" after eating "," کھانے کے بعد "],
+    [" before meals "," کھانے سے پہلے "],[" before meal "," کھانے سے پہلے "],[" before food "," کھانے سے پہلے "],[" before eating "," کھانے سے پہلے "],
+    [" with meals "," کھانے کے ساتھ "],[" with food "," کھانے کے ساتھ "],[" with meal "," کھانے کے ساتھ "],
+    [" on empty stomach "," خالی پیٹ "],[" empty stomach "," خالی پیٹ "],
+    [" before sleep "," سونے سے پہلے "],[" at bedtime "," سونے سے پہلے "],[" at night "," رات کو "],
+    [" in the morning "," صبح "],[" in morning "," صبح "],[" in the evening "," شام کو "],
+    [" morning and night "," صبح اور رات "],[" morning and evening "," صبح اور شام "],[" morning evening "," صبح شام "],
+    [" twice daily "," دن میں دو بار "],[" twice a day "," دن میں دو بار "],[" two times daily "," دن میں دو بار "],[" two times a day "," دن میں دو بار "],
+    [" once daily "," دن میں ایک بار "],[" once a day "," دن میں ایک بار "],
+    [" thrice daily "," دن میں تین بار "],[" three times daily "," دن میں تین بار "],[" three times a day "," دن میں تین بار "],
+    [" four times daily "," دن میں چار بار "],[" four times a day "," دن میں چار بار "],
+    [" every 8 hours "," ہر 8 گھنٹے بعد "],[" every 6 hours "," ہر 6 گھنٹے بعد "],[" every 12 hours "," ہر 12 گھنٹے بعد "],[" every 4 hours "," ہر 4 گھنٹے بعد "],
+    [" when needed "," ضرورت پڑنے پر "],[" as needed "," ضرورت پڑنے پر "],[" sos "," ضرورت پڑنے پر "],
+    [" with milk "," دودھ کے ساتھ "],[" with water "," پانی کے ساتھ "],[" with warm water "," نیم گرم پانی کے ساتھ "],[" with a glass of water "," ایک گلاس پانی کے ساتھ "],
+    [" continue "," جاری رکھیں "],[" jari "," جاری "],
+    [" for pain "," درد کے لیے "],[" for fever "," بخار کے لیے "],
+    [" apply on skin "," جلد پر لگائیں "],[" apply locally "," متاثرہ جگہ پر لگائیں "],[" apply twice "," دو بار لگائیں "],
+    [" dissolve in water "," پانی میں گھول کر پئیں "],[" gargle "," غرارے کریں "],[" do not crush "," کچل کر نہ کھائیں "],[" chew "," چبا کر کھائیں "]
+  ];
+  P.forEach(([a,b])=>{ t = t.split(a).join(b); });
+  const W = {take:"لیں",tablet:"گولی",tablets:"گولیاں",capsule:"کیپسول",capsules:"کیپسول",spoon:"چمچ",spoonful:"چمچ",teaspoon:"چمچ",tablespoon:"بڑا چمچ",drops:"قطرے",drop:"قطرہ",syrup:"شربت",injection:"انجیکشن",cream:"کریم",ointment:"مرہم",morning:"صبح",evening:"شام",night:"رات",daily:"روزانہ",after:"کے بعد",before:"سے پہلے",breakfast:"ناشتہ",lunch:"دوپہر کا کھانا",dinner:"رات کا کھانا",meal:"کھانا",meals:"کھانا",food:"کھانا",water:"پانی",milk:"دودھ",with:"کے ساتھ",without:"کے بغیر",and:"اور",or:"یا",apply:"لگائیں",drink:"پئیں",avoid:"پرہیز کریں",sugar:"چینی",salt:"نمک",rest:"آرام کریں",walk:"چہل قدمی کریں",exercise:"ورزش",continue:"جاری رکھیں",stop:"بند کر دیں",week:"ہفتہ",weeks:"ہفتے",month:"ماہ",months:"ماہ",day:"دن",days:"دن",times:"بار",time:"بار",once:"ایک بار",twice:"دو بار",thrice:"تین بار",half:"آدھا",one:"ایک",two:"دو",three:"تین",four:"چار",five:"پانچ",six:"چھ",seven:"سات",eight:"آٹھ",pain:"درد",fever:"بخار",skin:"جلد",empty:"خالی",stomach:"پیٹ",sleep:"نیند",bedtime:"سونے کا وقت",needed:"ضرورت",locally:"متاثرہ جگہ پر",warm:"نیم گرم",glass:"گلاس",oil:"تیل",oily:"چکنائی والی",spicy:"مرچ مصالحے والی",tea:"چائے",coffee:"کافی",smoking:"سگریٹ نوشی",check:"چیک کریں",report:"رپورٹ",test:"ٹیسٹ",tests:"ٹیسٹ",blood:"خون",pressure:"پریشر",hour:"گھنٹہ",hours:"گھنٹے",every:"ہر",till:"تک",until:"تک",complete:"مکمل",course:"کورس",finish:"ختم کریں",finished:"ختم",use:"استعمال کریں",keep:"رکھیں",away:"دور",children:"بچے",pregnant:"حاملہ",dose:"خوراک",puff:"پف",inhale:"سانس کے ذریعے لیں",gargle:"غرارے کریں",dissolve:"گھول کر",crush:"کچلیں",chew:"چبائیں",swallow:"نگل لیں",mouth:"منہ",eyes:"آنکھیں",eye:"آنکھ",ear:"کان",nose:"ناک",throat:"گلا",chest:"سینہ",times:"بار"};
+  t = t.replace(/[a-z]+/g, w => W[w] || w);
+  return t.replace(/\s+/g, " ").trim();
 }
 function urduInstruction(item){
   const unit = UNIT_URDU[item.category] || "";
