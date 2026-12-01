@@ -247,6 +247,45 @@ input,select,textarea{transition:border-color .13s, box-shadow .13s}
 .rx-soc svg{flex-shrink:0}
 #panelCenter .med-row{background:var(--surface);box-shadow:var(--shadow)}
 .patient-hit.sel{box-shadow:0 0 0 2px var(--blue) inset}
+/* ============ GLASS THEME + MEDICINE PAGER (2026-12-01) ============ */
+body{background:linear-gradient(135deg,#dcecfb 0%,#e2f4f0 42%,#efe9fb 78%,#fdeef3 100%);background-attachment:fixed}
+.card,.stat-card{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.75);border-radius:16px;box-shadow:0 8px 28px rgba(16,42,67,.10),inset 0 1px 0 rgba(255,255,255,.85)}
+#sidebar{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-right:1px solid rgba(255,255,255,.7)}
+#topbar{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.65)}
+#modalWrap{background:rgba(10,25,40,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#modalBox{background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.8);border-radius:18px}
+.ac-list{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.login-card{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.8)}
+input,select,textarea{background:rgba(255,255,255,.8)}
+.btn.ghost{background:rgba(255,255,255,.6)}
+.welcome{box-shadow:0 14px 34px rgba(6,40,69,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.tbl th{background:rgba(255,255,255,.45)}
+html[data-theme="dark"] body{background:linear-gradient(135deg,#0a141f 0%,#0d2033 45%,#0e2a24 80%,#181430 100%);background-attachment:fixed}
+html[data-theme="dark"] .card,html[data-theme="dark"] .stat-card{background:rgba(22,33,44,.55);border-color:rgba(255,255,255,.10);box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
+html[data-theme="dark"] #sidebar{background:rgba(15,25,35,.55);border-right-color:rgba(255,255,255,.09)}
+html[data-theme="dark"] #modalBox{background:rgba(20,32,44,.8);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .ac-list{background:rgba(20,32,44,.92)}
+html[data-theme="dark"] .login-card{background:rgba(18,30,42,.6)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .btn.ghost{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .tbl th{background:rgba(255,255,255,.05)}
+.pager-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.pager{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.pager button{min-width:31px;height:31px;padding:0 9px;border:1px solid var(--border);background:rgba(255,255,255,.65);border-radius:8px;cursor:pointer;font-size:12.5px;color:var(--text)}
+.pager button.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.pager button:disabled{opacity:.45;cursor:default}
+.pager .dots{padding:0 2px;color:var(--text-2);font-size:12.5px}
+html[data-theme="dark"] .pager button{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .pager button.on{background:var(--blue);color:#fff}
+.btn{background:linear-gradient(135deg,rgba(23,96,158,.85),rgba(10,61,110,.85));-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);border:1px solid rgba(255,255,255,.45);box-shadow:0 6px 18px rgba(10,61,110,.28),inset 0 1px 0 rgba(255,255,255,.45);border-radius:10px}
+.btn:hover{background:linear-gradient(135deg,rgba(23,96,158,.97),rgba(6,40,69,.97))}
+.btn.teal{background:linear-gradient(135deg,rgba(43,179,177,.82),rgba(14,90,99,.82));border:1px solid rgba(255,255,255,.45);box-shadow:0 6px 18px rgba(14,90,99,.25),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.danger{background:linear-gradient(135deg,rgba(214,69,69,.87),rgba(160,30,30,.87));border:1px solid rgba(255,255,255,.4);box-shadow:0 6px 18px rgba(160,30,30,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.ghost{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 12px rgba(16,42,67,.08)}
+html[data-theme="dark"] .btn.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+#nav button.active{background:linear-gradient(135deg,rgba(23,96,158,.88),rgba(43,179,177,.75));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(11,95,165,.30),inset 0 1px 0 rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.35)}
+.pager button{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
 /* ============ PRINT — A4 PRESCRIPTION ============ */
 #printArea{display:none}
 .rx{font-family:"Segoe UI",Arial,sans-serif;color:#1d2b2e;width:100%;position:relative;display:flex;flex-direction:column;min-height:275mm}
@@ -515,6 +554,7 @@ table.rx-meds td{padding:8.5px 8px}
         <button class="btn" id="addMedLibBtn">+ Add Medicine</button>
       </div>
       <div class="card" style="padding:4px 14px"><table class="tbl"><thead><tr><th>Medicine</th><th>Brand</th><th>Generic</th><th>Category</th><th></th></tr></thead><tbody id="medTable"></tbody></table></div>
+      <div class="pager-row"><span class="small muted" id="medRange"></span><div class="pager" id="medPager"></div></div>
     </section>
 
     <!-- ======== INSTRUCTIONS ======== -->
@@ -1468,13 +1508,27 @@ window.printVisit = function(vid){
 };
 
 /* ================= MEDICINE LIBRARY VIEW ================= */
+let medPage = 1; const MED_PS = 100;
 function renderMedicines(){
   const q = ($("medSearch").value||"").toLowerCase(), cat = $("medCatFilter").value;
   const list = S.medicines.filter(m=> (!cat || m.category===cat) && (!q || m.name.toLowerCase().includes(q) || (m.brand||"").toLowerCase().includes(q) || (m.generic||"").toLowerCase().includes(q)));
-  $("medTable").innerHTML = list.length ? list.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.brand||"")}</td><td>${esc(m.generic||"")}</td><td>${catChip(m.category)}</td><td style="white-space:nowrap"><button class="btn ghost sm" onclick="editMedicine('${m.id}')">Edit</button> <button class="btn ghost sm" onclick="deleteMedicine('${m.id}')">Delete</button></td></tr>`).join("") : '<tr><td colspan="5"><div class="empty">No medicines found</div></td></tr>';
+  const pages = Math.max(1, Math.ceil(list.length / MED_PS));
+  if(medPage > pages) medPage = pages;
+  if(medPage < 1) medPage = 1;
+  const start = (medPage - 1) * MED_PS, slice = list.slice(start, start + MED_PS);
+  $("medTable").innerHTML = slice.length ? slice.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.brand||"")}</td><td>${esc(m.generic||"")}</td><td>${catChip(m.category)}</td><td style="white-space:nowrap"><button class="btn ghost sm" onclick="editMedicine('${m.id}')">Edit</button> <button class="btn ghost sm" onclick="deleteMedicine('${m.id}')">Delete</button></td></tr>`).join("") : '<tr><td colspan="5"><div class="empty">No medicines found</div></td></tr>';
+  $("medRange").textContent = list.length ? `Showing ${start + 1} to ${start + slice.length} of ${list.length} medicines` : "";
+  let nums = [];
+  if(pages <= 10){ for(let i = 1; i <= pages; i++) nums.push(i); }
+  else { nums = [1]; const lo = Math.max(2, medPage - 1), hi = Math.min(pages - 1, medPage + 1); if(lo > 2) nums.push("…"); for(let i = lo; i <= hi; i++) nums.push(i); if(hi < pages - 1) nums.push("…"); nums.push(pages); }
+  $("medPager").innerHTML =
+    `<button ${medPage<=1?"disabled":""} onclick="medGoPage(${medPage-1})">‹ Prev</button>` +
+    nums.map(n=> n==="…" ? '<span class="dots">…</span>' : `<button class="${n===medPage?"on":""}" onclick="medGoPage(${n})">${n}</button>`).join("") +
+    `<button ${medPage>=pages?"disabled":""} onclick="medGoPage(${medPage+1})">Next ›</button>`;
 }
-$("medSearch").addEventListener("input", renderMedicines);
-$("medCatFilter").addEventListener("change", renderMedicines);
+window.medGoPage = function(n){ medPage = n; renderMedicines(); };
+$("medSearch").addEventListener("input", ()=>{ medPage = 1; renderMedicines(); });
+$("medCatFilter").addEventListener("change", ()=>{ medPage = 1; renderMedicines(); });
 function medForm(m){
   m = m || {};
   openModal(`<h3>${m.id?"Edit":"Add"} Medicine</h3>
