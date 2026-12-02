@@ -715,6 +715,7 @@ if(!S.settings) S = defaultState();
   if(!S.cloud || !S.cloud.url || !S.cloud.key || !S.cloud.code) S.cloud = { url: CLOUD_DEFAULTS.url, key: CLOUD_DEFAULTS.key, code: CLOUD_DEFAULTS.code };
   if(!Array.isArray(S.users) || !S.users.length) S.users = DEF.users.slice();
   if(typeof S._rev !== "number") S._rev = 0;
+  if(typeof S.dataRev !== "number") S.dataRev = 0;
   if(typeof S.updatedAt !== "number") S.updatedAt = 0;
   if(!("session" in S)) S.session = null;
   S.counters = Object.assign({}, DEF.counters, S.counters||{});
@@ -739,6 +740,7 @@ function normalizeState(x){
   if(!s.users.length) s.users = DEF.users.slice();
   if(!s.cloud || !s.cloud.url) s.cloud = { url: CLOUD_DEFAULTS.url, key: CLOUD_DEFAULTS.key, code: CLOUD_DEFAULTS.code };
   if(typeof s._rev !== "number") s._rev = 0;
+  if(typeof s.dataRev !== "number") s.dataRev = 0;
   if(typeof s.updatedAt !== "number") s.updatedAt = 0;
   if(!("session" in s)) s.session = null;
   return s;
@@ -750,12 +752,20 @@ function setCloudStatus(txt){ window.__cloudStatus = txt; const a = $("cloudStat
 function cloudHeaders(){ return { apikey: S.cloud.key, Authorization: "Bearer " + S.cloud.key, "Content-Type": "application/json" }; }
 function cloudUrl(){ return S.cloud.url + "/rest/v1/clinicdesk_state?clinic_code=eq." + encodeURIComponent(S.cloud.code); }
 async function cloudGetRev(){
-  const r = await fetch(cloudUrl() + "&select=" + encodeURIComponent("rev:state->_rev"), { headers: cloudHeaders() });
+  const r = await fetch(cloudUrl() + "&select=" + encodeURIComponent("rev:state->_rev,drev:state->dataRev"), { headers: cloudHeaders() });
   if(!r.ok) throw new Error("cloud rev " + r.status);
   const rows = await r.json();
   if(!rows || !rows.length) return null;
-  const v = Number(rows[0].rev);
-  return isNaN(v) ? null : v;
+  const v = Number(rows[0].rev), dv = Number(rows[0].drev);
+  return { rev: isNaN(v) ? null : v, drev: isNaN(dv) ? 0 : dv };
+}
+/* Adopt ka usool: naya _rev ho, YA naya dataRev (library/content version) ho aur remote ke records kam na hon.
+   Sirf _rev par bharosa kafi nahi — kisi device ka local _rev phula hua ho sakta hai, phir wo cloud ka naya content kabhi nahi leta. */
+function shouldAdopt(remote){
+  if(!remote || typeof remote !== "object") return false;
+  if((remote._rev || 0) > (S._rev || 0)) return true;
+  if((remote.dataRev || 0) > (S.dataRev || 0) && cloudRecordCount(remote) >= cloudRecordCount(S)) return true;
+  return false;
 }
 async function cloudGetState(){
   const r = await fetch(cloudUrl() + "&select=state,updated_at", { headers: cloudHeaders() });
@@ -781,6 +791,12 @@ async function pushCloud(){
   try{
     setCloudStatus("Syncing…");
     const remote = await cloudGetState();
+    if(remote && (remote.dataRev || 0) > (S.dataRev || 0) && cloudRecordCount(remote) >= cloudRecordCount(S) && !cloudForceNext){
+      /* Cloud par naya content (dataRev) hai — purani library se use overwrite na karo, pehle adopt karo */
+      cloudPushing = false;
+      considerRemote(remote);
+      return;
+    }
     if(remote && (remote._rev || 0) > (S._rev || 0)){
       const remoteEmpty = cloudRecordCount(remote) === 0;
       const localHasData = cloudRecordCount(S) > 0;
@@ -820,7 +836,7 @@ function uiBusy(){
 }
 function considerRemote(remote){
   if(!remote || typeof remote !== "object") return;
-  if((remote._rev || 0) <= (S._rev || 0)){
+  if(!shouldAdopt(remote)){
     const fresher = (remote.updatedAt || 0) > (S.updatedAt || 0) + 30000;
     if(!(fresher && cloudRecordCount(remote) > cloudRecordCount(S))) return;
   }
@@ -850,8 +866,8 @@ async function pullCloud(initial){
     if(!initial && !cloudDirty && !pendingRemote){
       pullTick++;
       if(pullTick % 10 !== 0){
-        const rv = await cloudGetRev();
-        if(rv !== null && rv <= (S._rev || 0)){
+        const cr = await cloudGetRev();
+        if(cr && cr.rev !== null && cr.rev <= (S._rev || 0) && (cr.drev || 0) <= (S.dataRev || 0)){
           cloudReady = true;
           if(window.__cloudStatus !== "Offline — changes saved on this device, will sync later") setCloudStatus("● Synced " + new Date().toLocaleTimeString());
           return;
@@ -884,7 +900,7 @@ function cloudBoot(){
   pullCloud(true);
   setInterval(()=>pullCloud(false), 3000);
   setInterval(()=>{
-    if(pendingRemote && !uiBusy()){ const r = pendingRemote; pendingRemote = null; if((r._rev || 0) > (S._rev || 0)) applyRemote(r); }
+    if(pendingRemote && !uiBusy()){ const r = pendingRemote; pendingRemote = null; if(shouldAdopt(r)) applyRemote(r); }
   }, 1000);
 }
 /* ================= LOGIN ================= */
