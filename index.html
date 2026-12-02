@@ -1116,6 +1116,15 @@ let medSeq = 0;
 let editingVisitId = null;
 let visitItems = [];
 function dosePattern(d){ return [d.m||0,d.a||0,d.e||0,d.n||0].join("+"); }
+function fillMedDefaults(row, m, force){
+  const note = row.querySelector(".mr-note"), sel = row.querySelector(".mr-dur"), cin = row.querySelector(".mr-durcustom");
+  if(m.instructions && (force || (!row.dataset.noteTouched && !note.value.trim()))) note.value = m.instructions;
+  const dd = (m.defDuration||"").trim();
+  if(dd && (force || (!row.dataset.durTouched && sel.value===DURATIONS[0] && !cin.value.trim()))){
+    if([...sel.options].some(o=>o.value===dd)){ sel.value = dd; cin.classList.add("hidden"); }
+    else { sel.value = "__custom"; cin.value = dd; cin.classList.remove("hidden"); }
+  }
+}
 function addMedRow(pref){
   pref = pref || {};
   const rid = "mr"+(++medSeq);
@@ -1151,17 +1160,22 @@ function addMedRow(pref){
       row.querySelector(".mr-brand").value = m.brand||"";
       row.querySelector(".mr-generic").value = m.generic||"";
       /* Medicine defaults: is medicine ke saath save shuda instruction + duration khud aa jaye */
-      if(m.instructions) row.querySelector(".mr-note").value = m.instructions;
-      const dd = (m.defDuration||"").trim();
-      if(dd){
-        const sel = row.querySelector(".mr-dur"), cin = row.querySelector(".mr-durcustom");
-        if([...sel.options].some(o=>o.value===dd)){ sel.value = dd; cin.classList.add("hidden"); }
-        else { sel.value = "__custom"; cin.value = dd; cin.classList.remove("hidden"); }
-      }
+      fillMedDefaults(row, m, true);
+      row.dataset.filledFor = m.name.trim().toLowerCase();
       ac.classList.remove("open");
     }));
   });
   nameInp.addEventListener("blur", ()=> setTimeout(()=>ac.classList.remove("open"), 180));
+  /* Sirf type karke chhor dene par bhi: naam kisi library medicine se EXACT match kare to us ke defaults bhar do — jo field user ne khud badla ho, use na chhero */
+  const tryExactFill = ()=>{
+    const q = nameInp.value.trim().toLowerCase(); if(!q || row.dataset.filledFor===q) return;
+    const m = S.medicines.find(x=> x.name.trim().toLowerCase()===q);
+    if(!m) return;
+    row.dataset.filledFor = q;
+    fillMedDefaults(row, m, false);
+  };
+  nameInp.addEventListener("input", tryExactFill);
+  nameInp.addEventListener("blur", tryExactFill);
   const noteInp = row.querySelector(".mr-note"), noteAc = row.querySelector(".mr-note-ac");
   const showNoteAc = ()=>{
     const q = noteInp.value.trim().toLowerCase();
@@ -1174,9 +1188,11 @@ function addMedRow(pref){
   noteInp.addEventListener("focus", showNoteAc);
   noteInp.addEventListener("click", showNoteAc);
   noteInp.addEventListener("input", showNoteAc);
+  noteInp.addEventListener("input", ()=> row.dataset.noteTouched="1");
   noteInp.addEventListener("blur", ()=> setTimeout(()=>noteAc.classList.remove("open"), 180));
   const durSelEl = row.querySelector(".mr-dur"), durCEl = row.querySelector(".mr-durcustom");
   durSelEl.addEventListener("change", ()=>durCEl.classList.toggle("hidden", durSelEl.value!=="__custom"));
+  durSelEl.addEventListener("change", ()=> row.dataset.durTouched="1");
   row.querySelector(".mr-del").addEventListener("click", ()=>{ $("medRows").innerHTML = ""; addMedRow(); });
   return row;
 }
