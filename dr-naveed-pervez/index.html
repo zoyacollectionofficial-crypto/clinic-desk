@@ -1550,7 +1550,7 @@ function noteUrdu(s){
     [" dissolve in water "," پانی میں گھول کر پئیں "],[" gargle "," غرارے کریں "],[" do not crush "," کچل کر نہ کھائیں "],[" chew "," چبا کر کھائیں "]
   ];
   P.forEach(([a,b])=>{ t = t.split(a).join(b); });
-  const W = {take:"لیں",tablet:"گولی",tablets:"گولیاں",capsule:"کیپسول",capsules:"کیپسول",spoon:"چمچ",spoonful:"چمچ",teaspoon:"چمچ",tablespoon:"بڑا چمچ",drops:"قطرے",drop:"قطرہ",syrup:"شربت",injection:"انجیکشن",cream:"کریم",ointment:"مرہم",morning:"صبح",evening:"شام",night:"رات",daily:"روزانہ",after:"کے بعد",before:"سے پہلے",breakfast:"ناشتہ",lunch:"دوپہر کا کھانا",dinner:"رات کا کھانا",meal:"کھانا",meals:"کھانا",food:"کھانا",water:"پانی",milk:"دودھ",with:"کے ساتھ",without:"کے بغیر",and:"اور",or:"یا",apply:"لگائیں",drink:"پئیں",avoid:"پرہیز کریں",sugar:"چینی",salt:"نمک",rest:"آرام کریں",walk:"چہل قدمی کریں",exercise:"ورزش",continue:"جاری رکھیں",stop:"بند کر دیں",week:"ہفتہ",weeks:"ہفتے",month:"ماہ",months:"ماہ",day:"دن",days:"دن",times:"بار",time:"بار",once:"ایک بار",twice:"دو بار",thrice:"تین بار",half:"آدھا",one:"ایک",two:"دو",three:"تین",four:"چار",five:"پانچ",six:"چھ",seven:"سات",eight:"آٹھ",pain:"درد",fever:"بخار",skin:"جلد",empty:"خالی",stomach:"پیٹ",sleep:"نیند",bedtime:"سونے کا وقت",needed:"ضرورت",locally:"متاثرہ جگہ پر",warm:"نیم گرم",glass:"گلاس",oil:"تیل",oily:"چکنائی والی",spicy:"مرچ مصالحے والی",tea:"چائے",coffee:"کافی",smoking:"سگریٹ نوشی",check:"چیک کریں",report:"رپورٹ",test:"ٹیسٹ",tests:"ٹیسٹ",blood:"خون",pressure:"پریشر",hour:"گھنٹہ",hours:"گھنٹے",every:"ہر",till:"تک",until:"تک",complete:"مکمل",course:"کورس",finish:"ختم کریں",finished:"ختم",use:"استعمال کریں",keep:"رکھیں",away:"دور",children:"بچے",pregnant:"حاملہ",dose:"خوراک",puff:"پف",inhale:"سانس کے ذریعے لیں",gargle:"غرارے کریں",dissolve:"گھول کر",crush:"کچلیں",chew:"چبائیں",swallow:"نگل لیں",mouth:"منہ",eyes:"آنکھیں",eye:"آنکھ",ear:"کان",nose:"ناک",throat:"گلا",chest:"سینہ",times:"بار"};
+  const W = {subha:"صبح",subah:"صبح",sabah:"صبح",sham:"شام",shaam:"شام",dopehr:"دوپہر",dopehar:"دوپہر",dopahar:"دوپہر",raat:"رات",aik:"ایک",ek:"ایک",machine:"مشین",zarie:"ذریعے",zariye:"ذریعے",istemal:"استعمال",istamal:"استعمال",kare:"کریں",karen:"کریں",karain:"کریں",k:"کے",ke:"کے",ki:"کی",ka:"کا",take:"لیں",tablet:"گولی",tablets:"گولیاں",capsule:"کیپسول",capsules:"کیپسول",spoon:"چمچ",spoonful:"چمچ",teaspoon:"چمچ",tablespoon:"بڑا چمچ",drops:"قطرے",drop:"قطرہ",syrup:"شربت",injection:"انجیکشن",cream:"کریم",ointment:"مرہم",morning:"صبح",evening:"شام",night:"رات",daily:"روزانہ",after:"کے بعد",before:"سے پہلے",breakfast:"ناشتہ",lunch:"دوپہر کا کھانا",dinner:"رات کا کھانا",meal:"کھانا",meals:"کھانا",food:"کھانا",water:"پانی",milk:"دودھ",with:"کے ساتھ",without:"کے بغیر",and:"اور",or:"یا",apply:"لگائیں",drink:"پئیں",avoid:"پرہیز کریں",sugar:"چینی",salt:"نمک",rest:"آرام کریں",walk:"چہل قدمی کریں",exercise:"ورزش",continue:"جاری رکھیں",stop:"بند کر دیں",week:"ہفتہ",weeks:"ہفتے",month:"ماہ",months:"ماہ",day:"دن",days:"دن",times:"بار",time:"بار",once:"ایک بار",twice:"دو بار",thrice:"تین بار",half:"آدھا",one:"ایک",two:"دو",three:"تین",four:"چار",five:"پانچ",six:"چھ",seven:"سات",eight:"آٹھ",pain:"درد",fever:"بخار",skin:"جلد",empty:"خالی",stomach:"پیٹ",sleep:"نیند",bedtime:"سونے کا وقت",needed:"ضرورت",locally:"متاثرہ جگہ پر",warm:"نیم گرم",glass:"گلاس",oil:"تیل",oily:"چکنائی والی",spicy:"مرچ مصالحے والی",tea:"چائے",coffee:"کافی",smoking:"سگریٹ نوشی",check:"چیک کریں",report:"رپورٹ",test:"ٹیسٹ",tests:"ٹیسٹ",blood:"خون",pressure:"پریشر",hour:"گھنٹہ",hours:"گھنٹے",every:"ہر",till:"تک",until:"تک",complete:"مکمل",course:"کورس",finish:"ختم کریں",finished:"ختم",use:"استعمال کریں",keep:"رکھیں",away:"دور",children:"بچے",pregnant:"حاملہ",dose:"خوراک",puff:"پف",inhale:"سانس کے ذریعے لیں",gargle:"غرارے کریں",dissolve:"گھول کر",crush:"کچلیں",chew:"چبائیں",swallow:"نگل لیں",mouth:"منہ",eyes:"آنکھیں",eye:"آنکھ",ear:"کان",nose:"ناک",throat:"گلا",chest:"سینہ",times:"بار"};
   t = t.replace(/[a-z]+/g, w => W[w] || w);
   return t.replace(/\s+/g, " ").trim();
 }
@@ -1565,6 +1565,11 @@ function urduInstruction(item){
   if(!unit && parts.length) txt += " لگائیں";
   return txt || food || "";
 }
+function printInstruction(item){
+  const note = item.instructions ? noteUrdu(item.instructions) : "";
+  if(/صبح|دوپہر|شام|رات/.test(note)) return note;
+  return [urduInstruction(item), note].filter(Boolean).join(" — ");
+}
 window.printVisit = function(vid){
   const v = S.visits.find(x=>x.id===vid); if(!v) return;
   const p = patientById(v.patientId); const st = S.settings;
@@ -1574,7 +1579,7 @@ window.printVisit = function(vid){
       <td style="padding:4px 5px;color:#8c1d18;font-weight:800;width:38px;border-bottom:1px solid #d9c8c8;vertical-align:top">${esc(typeAbbr(i.category))}</td>
       <td style="padding:4px 5px;border-bottom:1px solid #d9c8c8;vertical-align:top"><b>${esc(i.name)}</b> ${esc(i.strength||"")}${i.brand?`<div style="font-size:10px;color:#7a8a99">${esc(i.brand)}</div>`:""}</td>
       <td class="urdu" dir="rtl" style="padding:4px 5px;text-align:right;font-size:12px;width:62px;border-bottom:1px solid #d9c8c8;vertical-align:top">${esc(durationUrdu(i.duration))}</td>
-      <td style="padding:4px 5px;width:150px;border-bottom:1px solid #d9c8c8;vertical-align:top"><div class="urdu" dir="rtl" style="font-size:12.5px;line-height:1.6">${esc([urduInstruction(i), i.instructions ? noteUrdu(i.instructions) : ""].filter(Boolean).join(" \u2014 "))}</div></td>
+      <td style="padding:4px 5px;width:150px;border-bottom:1px solid #d9c8c8;vertical-align:top"><div class="urdu" dir="rtl" style="font-size:12.5px;line-height:1.6">${esc(printInstruction(i))}</div></td>
     </tr>`).join("");
     const pblock = (lbl,txt)=> `<div style="margin-bottom:12px"><div style="font-size:10.5px;font-weight:800;color:#123a6d;letter-spacing:.06em;text-transform:uppercase;border-bottom:1.5px solid #123a6d;padding-bottom:2px;margin-bottom:4px">${lbl}</div><div style="font-size:12px;line-height:1.5;color:#1c2b3a;white-space:pre-wrap">${esc(txt||"")}</div></div>`;
     const lungs = `<svg width="86" height="78" viewBox="0 0 100 92" fill="none" stroke="#123a6d" stroke-width="2.4" stroke-linecap="round"><path d="M50 4v18"/><path d="M50 22c-4 4-9 6-14 7C24 31 15 42 13 58c-1.4 11 1 22 5 27 3 4 10 4 14 1 5-4 6-12 6-20V34"/><path d="M50 22c4 4 9 6 14 7 12 2 21 13 23 29 1.4 11-1 22-5 27-3 4-10 4-14 1-5-4-6-12-6-20V34"/><path d="M38 44c-5 6-11 10-18 12M38 56c-4 5-9 8-15 10M62 44c5 6 11 10 18 12M62 56c4 5 9 8 15 10" stroke="#8c1d18" stroke-width="1.6"/></svg>`;
@@ -1650,7 +1655,7 @@ window.printVisit = function(vid){
       <td class="rx-type">${esc(typeAbbr(i.category))}</td>
       <td class="rx-medname"><b>${esc(i.name)}</b> ${esc(i.strength||"")}${i.brand?`<div style="font-size:10.5px;color:#7a93a8">${esc(i.brand)}</div>`:""}</td>
       <td class="rx-durcell urdu" dir="rtl" style="text-align:right;font-size:13px">${esc(durationUrdu(i.duration))}</td>
-      <td><div class="rx-urdu-inst urdu" dir="rtl">${esc([urduInstruction(i), i.instructions ? noteUrdu(i.instructions) : ""].filter(Boolean).join(" — "))}</div></td>
+      <td><div class="rx-urdu-inst urdu" dir="rtl">${esc(printInstruction(i))}</div></td>
     </tr>`).join("");
   const phoneSvg = `<svg width="12" height="12" viewBox="0 0 24 24" style="vertical-align:-1px"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="#fff"/></svg>`;
   const phones = (st.clinicPhones||"").split("/").map(x=>x.trim()).filter(Boolean).map(x=>`<div>${phoneSvg} ${esc(x)}</div>`).join("");
