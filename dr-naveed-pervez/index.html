@@ -628,14 +628,14 @@ table.rx-meds td{padding:8.5px 8px}
           <div><label>Facebook Page Name</label><input id="sFb" placeholder="e.g. Doctor's Facebook page"></div>
           <div class="full"><label>Clinic Slogan (optional)</label><input id="sSlogan"></div>
           <div class="full"><label>Prescription Footer Text</label><input id="sFooter" placeholder="e.g. Please bring this prescription on your next visit"></div>
-          <div class="full" style="border-top:1.5px solid var(--border);padding-top:12px;font-weight:800">Prescription Header (pad ke upar wala hissa)</div>
+          <div class="full" style="border-top:1.5px solid var(--border);padding-top:12px;font-weight:800">Prescription Header (top of the prescription pad)</div>
           <div><label>Header Top Urdu</label><input id="sHeaderTopUrdu" dir="rtl"></div>
           <div><label>Header Speciality Line</label><input id="sHeaderSpeciality"></div>
-          <div class="full"><label>Header Detail Lines (har line alag)</label><textarea id="sHeaderLines" rows="3"></textarea></div>
+          <div class="full"><label>Header Detail Lines (one line each)</label><textarea id="sHeaderLines" rows="3"></textarea></div>
           <div class="full"><label>Header Urdu Line (right side)</label><textarea id="sHeaderUrdu" rows="2" dir="rtl"></textarea></div>
-          <div class="full" style="border-top:1.5px solid var(--border);padding-top:12px;font-weight:800">Prescription Footer (pad ke neeche wala hissa)</div>
-          <div class="full"><label>Footer Left — Bannu Clinic + Timings (har line alag)</label><textarea id="sFooterLeft" rows="3"></textarea></div>
-          <div class="full"><label>Footer Right — Karak (har line alag)</label><textarea id="sFooterRight" rows="3"></textarea></div>
+          <div class="full" style="border-top:1.5px solid var(--border);padding-top:12px;font-weight:800">Prescription Footer (bottom of the prescription pad)</div>
+          <div class="full"><label>Footer Left — Bannu Clinic + Timings (one line each)</label><textarea id="sFooterLeft" rows="3"></textarea></div>
+          <div class="full"><label>Footer Right — Karak (one line each)</label><textarea id="sFooterRight" rows="3"></textarea></div>
           
           <div><label>Clinic Logo</label><input id="sLogo" type="file" accept="image/*"><img id="sLogoPrev" alt="" style="display:none;width:74px;height:74px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:10px;margin-top:8px;padding:3px"></div>
           <div><label>Doctor Signature</label><input id="sSignature" type="file" accept="image/*"></div>
@@ -1161,9 +1161,9 @@ let visitItems = [];
 function dosePattern(d){ return [d.m||0,d.a||0,d.e||0,d.n||0].join("+"); }
 /* Dose timing ticks: Subah / Dopehr / Sham tick karne se instruction khud ban jati hai */
 const DOSE_TIMES = [
-  {k:"m", label:"Subah", ur:"صبح", words:["صبح","subah","subha","sabah","sobah","morning"]},
-  {k:"a", label:"Dopehr", ur:"دوپہر", words:["دوپہر","dopehr","dopehar","dopahar","dophar","afternoon","noon"]},
-  {k:"e", label:"Sham", ur:"شام", words:["شام","sham","shaam","evening"]}
+  {k:"m", label:"Morning", ur:"صبح", words:["صبح","subah","subha","sabah","sobah","morning"]},
+  {k:"a", label:"Afternoon", ur:"دوپہر", words:["دوپہر","dopehr","dopehar","dopahar","dophar","afternoon","noon"]},
+  {k:"e", label:"Evening", ur:"شام", words:["شام","sham","shaam","evening"]}
 ];
 function ticksFromText(txt){
   const t = " " + String(txt||"").toLowerCase() + " ";
