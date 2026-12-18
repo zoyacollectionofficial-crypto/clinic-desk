@@ -107,10 +107,6 @@ h2.view-title{font-size:20px;font-weight:700;margin-bottom:2px}
 .med-row .mr-top{display:grid;grid-template-columns:1fr 150px;gap:8px;margin-bottom:8px}
 .med-row .mr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
 .med-row .mr-grid2{display:grid;grid-template-columns:1.2fr .8fr 1fr auto;gap:8px;align-items:end}
-.mr-times{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
-.mr-times label{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1.5px solid var(--border);border-radius:999px;cursor:pointer;font-weight:600;font-size:13.5px;background:var(--surface);user-select:none}
-.mr-times label:has(input:checked){border-color:var(--teal);background:rgba(20,184,166,.13);color:var(--teal-dark,#0f766e)}
-.mr-times input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer;margin:0}
 .dose-lbl{font-size:11px;text-align:center;color:var(--text-2);font-weight:700}
 .dose-pat{font-weight:800;color:var(--blue);font-size:13px;text-align:center;background:var(--surface);border:1px dashed var(--border);border-radius:var(--r-sm);padding:7px 2px}
 .ac-wrap{position:relative}
@@ -1136,36 +1132,9 @@ let medSeq = 0;
 let editingVisitId = null;
 let visitItems = [];
 function dosePattern(d){ return [d.m||0,d.a||0,d.e||0,d.n||0].join("+"); }
-/* Dose timing ticks: Subah / Dopehr / Sham tick karne se instruction khud ban jati hai */
-const DOSE_TIMES = [
-  {k:"m", label:"Subah", ur:"صبح", words:["صبح","subah","sabah","morning"]},
-  {k:"a", label:"Dopehr", ur:"دوپہر", words:["دوپہر","dopehr","dopahar","afternoon","noon"]},
-  {k:"e", label:"Sham", ur:"شام", words:["شام","sham","shaam","evening"]}
-];
-function ticksFromText(txt){
-  const t = " " + String(txt||"").toLowerCase() + " ";
-  const out = {};
-  DOSE_TIMES.forEach(d=>{ out[d.k] = d.words.some(w=> t.includes(w)); });
-  return out;
-}
-function syncTicksFromInstruction(row){
-  const note = row.querySelector(".mr-note"); if(!note) return;
-  const ticks = ticksFromText(note.value);
-  row.querySelectorAll(".mr-time").forEach(cb=>{ cb.checked = !!ticks[cb.dataset.k]; });
-}
-function applyTickInstruction(row){
-  const note = row.querySelector(".mr-note"); if(!note) return;
-  const chosen = DOSE_TIMES.filter(d=>{
-    const cb = row.querySelector('.mr-time[data-k="'+d.k+'"]');
-    return cb && cb.checked;
-  });
-  note.value = chosen.map(d=>"ایک " + d.ur).join("، ");
-  row.dataset.noteTouched = "1";
-}
 function fillMedDefaults(row, m, force){
   const note = row.querySelector(".mr-note"), sel = row.querySelector(".mr-dur"), cin = row.querySelector(".mr-durcustom");
   if(m.instructions && (force || (!row.dataset.noteTouched && !note.value.trim()))) note.value = m.instructions;
-  syncTicksFromInstruction(row);
   const dd = (m.defDuration||"").trim();
   if(dd && (force || (!row.dataset.durTouched && sel.value===DURATIONS[0] && !cin.value.trim()))){
     if([...sel.options].some(o=>o.value===dd)){ sel.value = dd; cin.classList.add("hidden"); }
@@ -1190,7 +1159,6 @@ function addMedRow(pref){
       <div><label>Instruction</label><div class="ac-wrap"><input class="mr-note" placeholder="e.g. 1 tablet after breakfast" value="${esc(pref.instructions||"")}"><div class="ac-list mr-note-ac"></div></div></div>
       <button class="btn danger sm mr-del" title="Clear">Clear</button>
     </div>
-    <div class="mr-times">${DOSE_TIMES.map(d=>`<label><input type="checkbox" class="mr-time" data-k="${d.k}" ${((pref.dose && pref.dose[d.k]>0) || ticksFromText(pref.instructions)[d.k])?"checked":""}> ${d.label}</label>`).join("")}</div>
     <input type="hidden" class="mr-brand" value="${esc(pref.brand||"")}">
     <input type="hidden" class="mr-generic" value="${esc(pref.generic||"")}">`;
   $("medRows").appendChild(row);
@@ -1231,13 +1199,12 @@ function addMedRow(pref){
     const hits = (q ? all.filter(x=>x.toLowerCase().includes(q)) : all);
     noteAc.innerHTML = hits.map(x=>`<div class="ac-item"${isUrduTxt(x)?' dir="rtl" style="text-align:right"':''}><b>${esc(x)}</b></div>`).join("");
     noteAc.classList.toggle("open", hits.length>0);
-    noteAc.querySelectorAll(".ac-item").forEach((el,ix)=> el.addEventListener("mousedown", ()=>{ noteInp.value = hits[ix]; syncTicksFromInstruction(row); noteAc.classList.remove("open"); }));
+    noteAc.querySelectorAll(".ac-item").forEach((el,ix)=> el.addEventListener("mousedown", ()=>{ noteInp.value = hits[ix]; noteAc.classList.remove("open"); }));
   };
   noteInp.addEventListener("focus", showNoteAc);
   noteInp.addEventListener("click", showNoteAc);
   noteInp.addEventListener("input", showNoteAc);
-  noteInp.addEventListener("input", ()=>{ row.dataset.noteTouched="1"; syncTicksFromInstruction(row); });
-  row.querySelectorAll(".mr-time").forEach(cb=> cb.addEventListener("change", ()=> applyTickInstruction(row)));
+  noteInp.addEventListener("input", ()=> row.dataset.noteTouched="1");
   noteInp.addEventListener("blur", ()=> setTimeout(()=>noteAc.classList.remove("open"), 180));
   const durSelEl = row.querySelector(".mr-dur"), durCEl = row.querySelector(".mr-durcustom");
   durSelEl.addEventListener("change", ()=>durCEl.classList.toggle("hidden", durSelEl.value!=="__custom"));
@@ -1251,7 +1218,7 @@ function readEntryRow(){
   return {
     name, brand: r.querySelector(".mr-brand").value.trim(), generic: r.querySelector(".mr-generic").value.trim(),
     category: r.querySelector(".mr-cat").value, strength: "",
-    dose: { m: r.querySelector('.mr-time[data-k="m"]').checked?1:0, a: r.querySelector('.mr-time[data-k="a"]').checked?1:0, e: r.querySelector('.mr-time[data-k="e"]').checked?1:0, n: 0 },
+    dose: { m: 0, a: 0, e: 0, n: 0 },
     food: "",
     duration: r.querySelector(".mr-dur").value==="__custom" ? (r.querySelector(".mr-durcustom").value.trim() || "") : r.querySelector(".mr-dur").value,
     instructions: r.querySelector(".mr-note").value.trim()
