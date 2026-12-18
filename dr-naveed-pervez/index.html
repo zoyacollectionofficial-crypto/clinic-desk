@@ -1161,8 +1161,8 @@ let visitItems = [];
 function dosePattern(d){ return [d.m||0,d.a||0,d.e||0,d.n||0].join("+"); }
 /* Dose timing ticks: Subah / Dopehr / Sham tick karne se instruction khud ban jati hai */
 const DOSE_TIMES = [
-  {k:"m", label:"Subah", ur:"صبح", words:["صبح","subah","sabah","morning"]},
-  {k:"a", label:"Dopehr", ur:"دوپہر", words:["دوپہر","dopehr","dopahar","afternoon","noon"]},
+  {k:"m", label:"Subah", ur:"صبح", words:["صبح","subah","subha","sabah","sobah","morning"]},
+  {k:"a", label:"Dopehr", ur:"دوپہر", words:["دوپہر","dopehr","dopehar","dopahar","dophar","afternoon","noon"]},
   {k:"e", label:"Sham", ur:"شام", words:["شام","sham","shaam","evening"]}
 ];
 function ticksFromText(txt){
@@ -1189,6 +1189,9 @@ function fillMedDefaults(row, m, force){
   const note = row.querySelector(".mr-note"), sel = row.querySelector(".mr-dur"), cin = row.querySelector(".mr-durcustom");
   if(m.instructions && (force || (!row.dataset.noteTouched && !note.value.trim()))) note.value = m.instructions;
   syncTicksFromInstruction(row);
+  /* Saved ticks as-it-is wapas (instruction ke alfaaz se andaza nahi) */
+  if(m.defDose) row.querySelectorAll(".mr-time").forEach(cb=>{ cb.checked = (m.defDose[cb.dataset.k]||0) > 0; });
+  if(m.category){ const catSel = row.querySelector(".mr-cat"); if(catSel && [...catSel.options].some(o=>o.value===m.category)) catSel.value = m.category; }
   const dd = (m.defDuration||"").trim();
   if(dd && (force || (!row.dataset.durTouched && sel.value===DURATIONS[0] && !cin.value.trim()))){
     if([...sel.options].some(o=>o.value===dd)){ sel.value = dd; cin.classList.add("hidden"); }
@@ -1293,6 +1296,8 @@ function learnFromItem(item){
   if(med){
     if(ins) med.instructions = ins;
     if(d) med.defDuration = d;
+    if(item.dose) med.defDose = { m:item.dose.m||0, a:item.dose.a||0, e:item.dose.e||0, n:item.dose.n||0 };
+    if(item.category) med.category = item.category;
   }
 }
 /* ---- Visit Library (Problem / Current Issue / Investigation / Follow Up) ---- */
